@@ -1,32 +1,8 @@
 ---
 ---
 
-
-<style>
-.btn{
-    margin-bottom:5px;
-    padding-top:0px;
-    padding-bottom:0px;
-    padding-left:15px;
-    padding-right:15px;
-    height:20px
-}
-
-pre{
-    white-space: pre-wrap;  
-    white-space: -moz-pre-wrap; 
-    white-space: -pre-wrap; 
-    white-space: -o-pre-wrap; 
-    word-wrap: break-word; 
-    width:100%; overflow-x:auto;
-}
-</style>
-
-<!-- <div class="text-justify">{{reference}}</div> -->
-<div class="text-justify">
-<!-- You can use the below to make your name bold -->
-<!-- {{reference | replace_first: 'Bryngelson, S. H.', '<b>Bryngelson, S. H.</b>' | replace_first: 'Bryngelson, S.', '<b>Bryngelson, S.</b>' }}</div> -->
-    {{reference | replace_first: 'Hu, X.', '<b>Hu, X.</b>' }}
+<div class="pub-entry">
+  {{ reference | replace_first: 'Xia Hu', '<b>Xia Hu</b>' }}
 </div>
 
 {% assign bibtest = false %}
@@ -39,67 +15,86 @@ pre{
 {% endfor %}
 {% endif %}
 
+{% assign has_bibtex = false %}
+{% if entry.type == 'unpublished' or entry.type == 'article' or entry.type == 'thesis' or entry.type == 'inproceedings' or entry.type == 'report' %}
+  {% assign has_bibtex = true %}
+{% endif %}
+
+<div class="pub-links">
 {% if bibtest %}
-<a href="{{ site.url }}{{ site.baseurl }}/papers/{{ entry.file }}" target="_blank"><button class="btn btn-success btm-sm">PDF</button></a>
+<a href="{{ site.url }}{{ site.baseurl }}/papers/{{ entry.file }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-pdf">PDF</a>
 {% endif %}
 
 {% if entry.arxiv %}
-<a href="{{ entry.arxiv | prepend: 'https://arxiv.org/abs/' }}" target="_blank"><button class="btn btn-primary btm-sm">ARXIV</button></a>
+<a href="{{ entry.arxiv | remove: 'arXiv:' | prepend: 'https://arxiv.org/abs/' }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-arxiv">arXiv</a>
+{% endif %}
+
+{% if entry.openreview %}
+<a href="{{ entry.openreview }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-openreview">OpenReview</a>
+{% endif %}
+
+{% if entry.project %}
+<a href="{{ entry.project }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-project">Project</a>
+{% endif %}
+
+{% if entry.github %}
+<a href="{{ entry.github }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-github">GitHub</a>
+{% endif %}
+
+{% if entry.huggingface %}
+<a href="{{ entry.huggingface }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-hf">Hugging Face</a>
 {% endif %}
 
 {% if entry.doi %}
 {% if entry.type == 'unpublished' %}
-<a href="{{ entry.doi | prepend: 'https://arxiv.org/abs/' }}" target="_blank"><button class="btn btn-primary btm-sm">ARXIV</button></a>
+<a href="{{ entry.doi | prepend: 'https://arxiv.org/abs/' }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-arxiv">arXiv</a>
 {% else %}
-<a href="{{ entry.doi | prepend: 'http://doi.org/' }}" target="_blank"><button class="btn btn-primary btm-sm">DOI</button></a>
+<a href="{{ entry.doi | prepend: 'https://doi.org/' }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-arxiv">DOI</a>
 {% endif %}
-{% endif %}
-
-{% if entry.type == 'unpublished' or entry.type == 'article' or  entry.type == 'thesis' or entry.type == 'inproceedings' or entry.type == 'report' %}
-<button class="btn btn-danger btm-sm"  onclick="toggleBibtex{{entry.key}}()">BIB</button>
 {% endif %}
 
 {% if entry.video %}
-<a href="{{ entry.video }}" target="_blank"><button class="btn btn-warning btm-sm">VIDEO</button></a>
+<a href="{{ entry.video }}" target="_blank" rel="noopener noreferrer" class="pub-btn pub-btn-video">Video</a>
+{% endif %}
+
+{% if entry.type == 'tutorial' %}
+<a href="{{ site.url }}{{ site.baseurl }}/{{ entry.website }}" class="pub-btn pub-btn-arxiv">Tutorial Webpage</a>
+{% endif %}
+
+{% if has_bibtex %}
+<button type="button" class="pub-btn pub-btn-bib" onclick="toggleBibtex{{entry.key}}()">BibTeX</button>
 {% endif %}
 
 {% if entry.abstract %}
-<button class="btn btn-warning btm-sm"  onclick="toggleAbstract{{entry.key}}()">ABSTRACT</button>
+<button type="button" class="pub-btn pub-btn-video" onclick="toggleAbstract{{entry.key}}()">Abstract</button>
 {% endif %}
-
-{% if entry.abstract %}
-<div id="a{{entry.key}}" style="display: none; background-color:black; border-radius:5px; padding:10px; margin-bottom:20px;">
-<pre>{{ entry.bibtex | remove: "entry.abstract" }}</pre>
 </div>
-{% else %}
-<div id="a{{entry.key}}" style="display: none; background-color:black; border-radius:5px; padding:10px; margin-bottom:20px;">
+
+{% if has_bibtex %}
+<div id="a{{entry.key}}" class="bibtex-box">
 <pre>{{ entry.bibtex }}</pre>
 </div>
 {% endif %}
 
-{% if entry.type == 'tutorial' %}
-<a href="{{ site.url }}{{ site.baseurl }}/{{ entry.website }}"><button class="btn btn-primary btm-sm">TUTORIAL WEBPAGE</button></a>
+{% if entry.abstract %}
+<div id="b{{entry.key}}" class="bibtex-box">
+<pre>{{ entry.abstract }}</pre>
+</div>
 {% endif %}
 
-<div id="b{{entry.key}}" style="display: none; background-color:black; border-radius:5px; padding:10px; margin-bottom:20px;">
-<pre>{{entry.abstract}}</pre>
-</div>
-
+{% if has_bibtex or entry.abstract %}
 <script>
-function toggleBibtex{{entry.key}}(parameter) {
-    var x= document.getElementById('a{{entry.key}}');
-    if (x.style.display === 'none') {
-        x.style.display = 'block';
-    } else {
-        x.style.display = 'none';
-    }
+{% if has_bibtex %}
+function toggleBibtex{{entry.key}}() {
+    var x = document.getElementById('a{{entry.key}}');
+    x.style.display = (x.style.display === 'none' || x.style.display === '') ? 'block' : 'none';
 }
-function toggleAbstract{{entry.key}}(parameter) {
-    var x= document.getElementById('b{{entry.key}}');
-    if (x.style.display === 'none') {
-        x.style.display = 'block';
-    } else {
-        x.style.display = 'none';
-    }
+{% endif %}
+{% if entry.abstract %}
+function toggleAbstract{{entry.key}}() {
+    var x = document.getElementById('b{{entry.key}}');
+    x.style.display = (x.style.display === 'none' || x.style.display === '') ? 'block' : 'none';
 }
+{% endif %}
 </script>
+{% endif %}

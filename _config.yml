@@ -1,8 +1,8 @@
 # Site settings
 title: Xia Hu's Homepage
 email: amber.hx01@gmail.com
-description: Xia Hu's Homepage
-baseurl: "https://xia-hu.github.io"
+description: "Xia Hu, Research Engineer at Google DeepMind."
+baseurl: ""
 url: "https://xia-hu.github.io"
 
 # Google analytics ID: Uncomment and your own, if you like
@@ -13,7 +13,7 @@ google_analytics_4: G-JR8BQXFZF1
 # Footer info
 affiliation: >
   Xia Hu<br/>
-  Software Engineer<br/>
+  Research Engineer<br/>
   Google DeepMind
 
 
@@ -29,6 +29,7 @@ contact: >
 # Pages shown in navbar
 nav_pages:
   - name: sdm21_tutorial
+    title: "SDM'21 Tutorial"
 
 include:
   - .htaccess
@@ -73,6 +74,9 @@ scholar:
   replace_strings: true
   join_strings: true
 
+  # Keep page-only labels and custom link fields out of the BibTeX that visitors copy.
+  bibtex_skip_fields: [abstract, month_numeric, note, file, arxiv, openreview, project, github, huggingface, video, website]
+
   details_dir: bibliography
   details_layout: bibtex.html
   details_link: Details
@@ -83,7 +87,10 @@ scholar:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - update_boostrap.sh
+  - update_bootstrap.sh
   - switch_theme.sh
   - tags
   - Rakefile
+  - README.md
+  - LICENSE
+  - package.json

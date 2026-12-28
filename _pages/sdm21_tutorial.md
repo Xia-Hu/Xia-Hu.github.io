@@ -15,7 +15,7 @@ permalink: /sdm21_tutorial
 
 <br>
 
-<b>Location:</b> <a href="https://www.siam.org/conferences/cm/conference/sdm21" target="_blank" style="color:black">SDM 2021 (Vitual Conference)</a>
+<b>Location:</b> <a href="https://www.siam.org/conferences/cm/conference/sdm21" target="_blank" rel="noopener noreferrer" style="color:black">SDM 2021 (Virtual Conference)</a>
 
 <b>Date:</b> April 30, 2021. 1:00 - 3:00 PM Eastern Time (UTC-4).
 
@@ -35,7 +35,7 @@ Deep learning is disruptive in many applications mainly due to its superior perf
 
 In machine learning, data mining and deep learning, model complexity is always an important fundamental problem. Model complexity affects learnability of models on specific problems and data, as well as generalization ability of the model on unseen data. Moreover, the complexity of a learned model is affected not only by the model architecture itself, but also by the data distribution, data complexity, and information volume. In recent years, model complexity has become a more and more active direction, and has developed theoretical guiding significance in many areas, such as model architecture searching, graph representation, generalization study and model compression.
 
-We propose this tutorial to overview the state-of-the-art research on deep learning model complexity. We summarize the model complexity studies into two directions: model expressive capacity and effective model complexity, and review the latest progress on these two directions.In addition, we introduce some application examples of deep learning model complexity to demonstrate its utility.
+We propose this tutorial to overview the state-of-the-art research on deep learning model complexity. We summarize the model complexity studies into two directions: model expressive capacity and effective model complexity, and review the latest progress on these two directions. In addition, we introduce some application examples of deep learning model complexity to demonstrate its utility.
 
 Keywords: Model Complexity, Deep Neural Network, Deep Learning
 
@@ -53,6 +53,9 @@ Keywords: Model Complexity, Deep Neural Network, Deep Learning
 
 
 ### Presenters
+
+*(Bios as of April 2021, at the time of the tutorial.)*
+
 <div class='jumbotron'>
 <b>Xia Hu</b> is currently a Ph.D. Candidate at the School of Computing Science, Simon Fraser University, Canada. Her research interests lie in deep learning, machine learning and data mining, with an emphasis on the interpretability, explainability and model complexity. She is currently focusing on exploring the explanatory representation of complex models, as well as the interpretation and analysis of internal mechanisms of network models (e.g., model complexity). She is also interested in various applications of deep learning in solving data mining problems.
 
@@ -68,6 +71,3 @@ Jian Pei is a productive and influential author in data mining, database systems
 
 <b>Weiqing Liu</b> is a Senior Researcher at Microsoft Research. He holds a Ph.D. degree in the Department of Computer Science from the University of Science and Technology of China. His research interests focus on data mining and machine learning. He is actively transferring research to significant real-world applications, especially to finance scenarios. Currently, one of his research focuses is on the common critical challenge of applying AI into the finance area, especially the interpretability issue of machine learning models in application scenarios. His work has led to tens of research papers in prestigious conferences, such as KDD, WWW, WSDM, AAAI and IJCAI.
 </div>
-
-*(Tutorial webpage reframed in 2024, click [here](https://xia-hu.github.io/sdm21_tutorial_old.html) for the old 
-webpage.)*

@@ -1,14 +1,21 @@
-- image: gdm.png
+- name: Google DeepMind
+  image: gdm.png
   url: https://deepmind.google/
-- image: goog.jpg
+- name: Google
+  image: goog.png
   url: https://www.google.com/
-- image: sfu.png
+- name: Simon Fraser University
+  image: sfu.png
   url: https://www.sfu.ca/
-- image: msra.png
+- name: Microsoft Research Asia
+  image: msra.png
   url: https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/
-- image: sogou.png
+- name: Sogou
+  image: sogou.png
   url: https://www.sogou.com/
-- image: baidu.png
+- name: Baidu
+  image: baidu.png
   url: https://www.baidu.com/
-- image: ustc.png
+- name: University of Science and Technology of China
+  image: ustc.png
   url: https://en.ustc.edu.cn/

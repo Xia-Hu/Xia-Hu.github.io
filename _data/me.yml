@@ -2,16 +2,13 @@
   photo: me.jpg
   info: Research Engineer @ Google DeepMind
   email: amber.hx01@gmail.com
-  researchgate: https://www.researchgate.net/
   scholar: https://scholar.google.com/citations?user=1PT3EQoAAAAJ
   linkedin: https://www.linkedin.com/in/xia-hu-06941813a
-  cv: cv/cv.pdf
-  # Change the items in "education" you have (up to 6)
   education:
     [
-        "(2019) Ph.D. Computing Science, Simon Fraser University",
-        "(2013) B.S. Computer Science, University of Science and Technology of China",
+        "(2021) Ph.D. Computing Science, Simon Fraser University",
+        "(2013) B.E. Computer Science, University of Science and Technology of China",
     ]
 
   educationshort:
-    ["(2019) Ph.D. CMPT, SFU", "(2013) B.S. CS, USTC"]
+    ["(2021) Ph.D. CMPT, SFU", "(2013) B.E. CS, USTC"]

@@ -1,7 +1,9 @@
+{% if site.google_tag_manager %}
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.google_tag_manager }}"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+{% endif %}
 
 <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
     <b><a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/">
@@ -12,10 +14,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarColor02">
-        <div class="navbar-nav mr-auto">
+        <div class="navbar-nav me-auto">
             <a class="nav-item nav-link" href="{{ site.url }}{{ site.baseurl }}/">Home</a>
-            {% for page in site.nav_pages %}       
-                <a class="nav-item nav-link" href="{{ site.url }}{{ site.baseurl }}/{{page.name}}">{{page.name | capitalize }}</a>
+            {% for page in site.nav_pages %}
+                <a class="nav-item nav-link" href="{{ site.url }}{{ site.baseurl }}/{{page.name}}">{{ page.title | default: page.name }}</a>
             {% endfor %}
         </div>
     </div>

@@ -1,0 +1,236 @@
+/* Clean, compact academic homepage styling */
+body {
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #22262a;
+}
+
+p {
+  margin-bottom: 0.7rem;
+}
+
+h3 {
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: #1a1d20;
+  margin-top: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.navbar {
+  margin-bottom: 18px;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.jumbotron {
+  padding: 14px 18px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  background-color: #f6f8fa;
+  border: 1px solid #e6eaef;
+}
+
+/* Sidebar refinements */
+#newsid .jumbotron {
+  padding: 16px 14px;
+}
+
+#newsid h3 {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+#newsid h4 {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #464e56;
+  margin-bottom: 10px;
+}
+
+/* Compact work experiences list */
+.work-list {
+  padding-left: 18px;
+  margin-bottom: 0;
+}
+
+.work-list li {
+  font-size: 0.91rem;
+  line-height: 1.55;
+  margin-bottom: 4px;
+}
+
+.work-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Compact, scannable publication list */
+.bibliography {
+  padding-left: 18px;
+  margin-bottom: 0;
+}
+
+.bibliography li {
+  margin-bottom: 12px;
+}
+
+.bibliography li:last-child {
+  margin-bottom: 2px;
+}
+
+.bibliography .csl-block {
+  line-height: 1.38;
+}
+
+.bibliography .csl-block:nth-child(1) {
+  font-size: 0.94rem;
+  font-weight: 400;
+  color: #111418;
+  margin-bottom: 1px;
+}
+
+.bibliography .csl-block:nth-child(2) {
+  font-size: 0.85rem;
+  color: #3b424a;
+  margin-bottom: 1px;
+}
+
+.bibliography .csl-block:nth-child(2) b {
+  font-weight: 600;
+  color: #111418;
+}
+
+.bibliography .csl-block:nth-child(3) {
+  font-size: 0.85rem;
+  color: #464e56;
+}
+
+/* Publication link buttons: light Morandi palette with harmonious dark text.
+   Sized in rem/em so the box always scales cleanly with browser font settings. */
+.pub-links {
+  margin-top: 4px;
+}
+
+.pub-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 1px 0.55em;
+  margin-right: 3px;
+  margin-bottom: 3px;
+  border: 1px solid #c3d8ee;
+  border-radius: 3px;
+  background-color: #e4eef8;
+  color: #28517a;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.pub-btn:hover,
+.pub-btn:focus {
+  filter: brightness(0.93);
+  text-decoration: none;
+}
+
+.pub-btn-pdf {
+  background-color: #e4f0e5;
+  border-color: #c6dec8;
+  color: #2d5a32;
+}
+.pub-btn-pdf:hover, .pub-btn-pdf:focus { color: #2d5a32; }
+
+.pub-btn-arxiv {
+  background-color: #e4eef8;
+  border-color: #c3d8ee;
+  color: #28517a;
+}
+.pub-btn-arxiv:hover, .pub-btn-arxiv:focus { color: #28517a; }
+
+.pub-btn-bib {
+  background-color: #f8e7e9;
+  border-color: #e8c6cb;
+  color: #893b47;
+}
+.pub-btn-bib:hover, .pub-btn-bib:focus { color: #893b47; }
+
+.pub-btn-video {
+  background-color: #f8ede1;
+  border-color: #e9d0b7;
+  color: #834e21;
+}
+.pub-btn-video:hover, .pub-btn-video:focus { color: #834e21; }
+
+.pub-btn-openreview {
+  background-color: #efeaf6;
+  border-color: #d7c9e8;
+  color: #533b72;
+}
+.pub-btn-openreview:hover, .pub-btn-openreview:focus { color: #533b72; }
+
+.pub-btn-project {
+  background-color: #e3f1f1;
+  border-color: #c0dddd;
+  color: #245b5e;
+}
+.pub-btn-project:hover, .pub-btn-project:focus { color: #245b5e; }
+
+.pub-btn-github {
+  background-color: #eceef1;
+  border-color: #d2d7de;
+  color: #3d4650;
+}
+.pub-btn-github:hover, .pub-btn-github:focus { color: #3d4650; }
+
+.pub-btn-hf {
+  background-color: #f8f1db;
+  border-color: #e6d5a3;
+  color: #785912;
+}
+.pub-btn-hf:hover, .pub-btn-hf:focus { color: #785912; }
+
+/* BibTeX expandable box */
+.bibtex-box {
+  display: none;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.bibtex-box pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  width: 100%;
+  overflow-x: auto;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #24292f;
+  margin-bottom: 0;
+}
+
+/* Affiliations logo strip */
+.affiliations-bar {
+  display: block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.affiliations-bar img {
+  max-height: 58px;
+  max-width: 120px;
+  margin: 6px 10px;
+}
+
+#footer p {
+  font-size: 0.84rem;
+  color: #6c757d;
+}
